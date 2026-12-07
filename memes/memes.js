@@ -12,4 +12,7 @@ function getMemeFilepath(label) {
     return path;
 }
 
+function postImage (path) {
+}
+
 export default { getMemeFilepath }
