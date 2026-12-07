@@ -189,7 +189,10 @@ client.on('interactionCreate', async interaction => {
     }
     else if (interaction.commandName = 'meme') {
         const given_label = interaction.options.getString('label');
-        await interaction.reply( meme.getMemeFilepath(given_label) );
+        const filepath = meme.getMemeFilepath(given_label);
+
+        await interaction.channel.send({ files: [filepath] });
+        await interaction.reply({ content: 'Posted!', ephemeral: true });
     }
 });
 
