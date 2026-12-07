@@ -66,8 +66,8 @@ const commands = [
         .setName('meme')
         .setDescription('post a meme in the chat')
         .addStringOption(option =>
-            option.setName('title')
-                  .setDescription('title of meme.')
+            option.setName('label')
+                  .setDescription('label of meme.')
                   .setRequired(true)),
 
 
