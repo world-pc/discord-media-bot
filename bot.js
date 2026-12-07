@@ -8,6 +8,7 @@ import tts from './tts.js'
 import sb from './soundboard.js'
 import mc from './music.js'
 import ev from './events.js'
+import meme from './memes/memes.js'
 
 import {Client, GatewayIntentBits} from 'discord.js';
 import { joinVoiceChannel, createAudioPlayer, 
@@ -185,6 +186,10 @@ client.on('interactionCreate', async interaction => {
     }
     else if (interaction.commandName == 'timeuntil') {
         await interaction.reply(ev.timeUntil( interaction.options.getString('title') ));
+    }
+    else if (interaction.commandName = 'meme') {
+        const given_label = interaction.options.getString('label');
+        await interaction.reply( meme.getMemeFilepath(given_label) );
     }
 });
 
