@@ -62,6 +62,14 @@ const commands = [
                   .setDescription('title of event.')
                   .setRequired(true)),
 
+    new SlashCommandBuilder()
+        .setName('meme')
+        .setDescription('post a meme in the chat')
+        .addStringOption(option =>
+            option.setName('title')
+                  .setDescription('title of meme.')
+                  .setRequired(true)),
+
 
 ].map(cmd => cmd.toJSON());
 
