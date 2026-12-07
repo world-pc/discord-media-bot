@@ -187,12 +187,15 @@ client.on('interactionCreate', async interaction => {
     else if (interaction.commandName == 'timeuntil') {
         await interaction.reply(ev.timeUntil( interaction.options.getString('title') ));
     }
-    else if (interaction.commandName = 'meme') {
+    else if (interaction.commandName == 'meme') {
         const given_label = interaction.options.getString('label');
         const filepath = meme.getMemeFilepath(given_label);
 
         await interaction.channel.send({ files: [filepath] });
         await interaction.reply({ content: 'Posted!', ephemeral: true });
+    }
+    else if (interaction.commandName == 'memelist') {
+        await interaction.reply(meme.getMemeList());
     }
 });
 

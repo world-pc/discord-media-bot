@@ -62,6 +62,7 @@ const commands = [
                   .setDescription('title of event.')
                   .setRequired(true)),
 
+    /* meme stuff */
     new SlashCommandBuilder()
         .setName('meme')
         .setDescription('post a meme in the chat')
@@ -69,6 +70,10 @@ const commands = [
             option.setName('label')
                   .setDescription('label of meme.')
                   .setRequired(true)),
+
+    new SlashCommandBuilder()
+        .setName('memelist')
+        .setDescription('get list of memes u can use.'),
 
 
 ].map(cmd => cmd.toJSON());

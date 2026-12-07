@@ -12,7 +12,20 @@ function getMemeFilepath(label) {
     return path;
 }
 
+function getMemeList() {
+    let query_str = `SELECT label FROM memes`;
+    const query = meme_db.prepare(query_str);
+    const labels = query.all();
+
+    let ret_str = '';
+    for (const label of labels) {
+        ret_str += label.label+'\n';
+    }
+
+    return ret_str;
+}
+
 function postImage (path) {
 }
 
-export default { getMemeFilepath }
+export default { getMemeFilepath, getMemeList }
