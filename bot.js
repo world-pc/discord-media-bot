@@ -191,8 +191,13 @@ client.on('interactionCreate', async interaction => {
         const given_label = interaction.options.getString('label');
         const filepath = meme.getMemeFilepath(given_label);
 
-        await interaction.channel.send({ files: [filepath] });
-        await interaction.reply({ content: 'Posted!', ephemeral: true });
+        if (filepath != '') {
+            await interaction.channel.send({ files: [filepath] });
+            await interaction.reply({ content: 'Posted!', ephemeral: true });
+        }
+        else {
+            await interaction.reply("couldn't find that meme :\ ");
+        }
     }
     else if (interaction.commandName == 'memelist') {
         await interaction.reply(meme.getMemeList());
