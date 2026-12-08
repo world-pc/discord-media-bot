@@ -46,10 +46,10 @@ client.on('interactionCreate', async interaction => {
         await interaction.reply('hi hi! <|°ᴗ°|>')
     }
     else if(interaction.commandName === 'help') {
-        await interaction.reply(`available commands:\n
-                                    /hello
-                                    /play <soundname (use /soundlist for list of valid soundname>
-                                    /vc_tts <message>`);
+
+        const text = await fs.readFile('help.md', 'utf8');
+
+        await interaction.reply(text);
     }
     else if(interaction.commandName === 'soundlist') {
         sb.printSoundList(interaction);
