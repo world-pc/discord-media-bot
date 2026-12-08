@@ -196,7 +196,7 @@ client.on('interactionCreate', async interaction => {
             await interaction.reply({ content: 'Posted!', ephemeral: true });
         }
         else {
-            await interaction.reply("couldn't find that meme :\ ");
+            await interaction.reply("couldn't find that meme :(");
         }
     }
     else if (interaction.commandName == 'memelist') {
