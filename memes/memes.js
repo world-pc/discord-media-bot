@@ -17,9 +17,9 @@ function getMemeList() {
     const query = meme_db.prepare(query_str);
     const labels = query.all();
 
-    let ret_str = '';
+    let ret_str = 'available memes: ';
     for (const label of labels) {
-        ret_str += label.label+'\n';
+        ret_str += '    * '+label.label+'\n';
     }
 
     return ret_str;
